@@ -19,6 +19,7 @@ jobs:
         run: |
           curl -s "https://api.proxyscrape.com/v3/free-proxy-list/get?request=displayproxies&protocol=socks4&proxy_format=ipport&format=text&timeout=5000" > all.txt
           curl -s "https://raw.githubusercontent.com/ObcbO/getproxy/master/file/socks4.txt" >> all.txt
+          curl -s "https://www.flashproxy.com/api/proxies/txt?protocol=socks4&limit=1000" >> all.txt
           sort -u all.txt -o all.txt
 
       - name: Commit and push updated file
